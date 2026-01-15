@@ -1,0 +1,106 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  font-family: monospace;
+}
+
+/* CANVAS */
+#matrix,
+#vortex,
+#sun {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+
+#matrix { z-index: 1; }
+#vortex { z-index: 5; }
+#sun    { z-index: 4; }
+
+/* COUCHE CLIC MATRIX */
+#click-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.click-zone {
+  position: absolute;
+  pointer-events: auto;
+  border: none !important; /* aucune bordure */
+}
+
+/* MESSAGE SECRET */
+.hidden-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #001100 0%, #000 60%);
+  color: #0f0;
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.hidden-message:hover {
+  text-shadow: 0 0 8px #0f0;
+}
+
+/* MESSAGES */
+#final-message,
+#sun-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px 40px;
+  font-size: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  display: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+/* Message hyperspace */
+#final-message {
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  z-index: 10;
+}
+
+/* Message final */
+#sun-message {
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff3c4;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  z-index: 20;
+}
+
+#final-message:hover,
+#sun-message:hover {
+  background: rgba(255, 255, 255, 0.1);
+  text-shadow: 0 0 10px #fff;
+}
